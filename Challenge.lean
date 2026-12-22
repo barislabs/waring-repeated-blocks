@@ -62,7 +62,8 @@ namespace AllBasesWaring
   ∀ b k : ℕ, 2 ≤ b → 2 ≤ k →
     IsLeast {w : ℕ | IsAsymptoticOrder b k w} (b ^ (k - 1) + k)
 
-/-- A repetition is the concatenation of the canonical digits of a positive block. -/
+/-- A repetition is the concatenation of the canonical digits of a positive block.
+For `k = 0`, the empty sum and the empty digit list both represent zero. -/
 public theorem isRepetition_iff_concat {b k n : ℕ} (hb : 1 < b) :
     IsRepetition b k n ↔ ∃ a : ℕ, 0 < a ∧
       n = Nat.ofDigits b (List.replicate k (b.digits a)).flatten := by

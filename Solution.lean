@@ -273,7 +273,8 @@ theorem ofDigits_replicate (b k : ℕ) (digits : List ℕ) :
       rw [List.replicate_succ, List.flatten_cons, Nat.ofDigits_append, ih]
       simp [blockFactor, geom_sum_succ, Nat.mul_add, Nat.mul_left_comm, Nat.add_comm]
 
-/-- The block formula is equivalent to taking the value of repeated canonical digits. -/
+/-- The block formula is equivalent to taking the value of repeated canonical digits.
+For `k = 0`, the empty sum and the empty digit list both represent zero. -/
 public theorem isRepetition_iff_concat {b k n : ℕ} (hb : 1 < b) :
     IsRepetition b k n ↔ ∃ a : ℕ, 0 < a ∧
       n = Nat.ofDigits b (List.replicate k (b.digits a)).flatten := by
