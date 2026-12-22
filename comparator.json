@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AllBasesWaring.exactOrder",
+    "AllBasesWaring.isRepetition_iff_concat",
+    "AllBasesWaring.dvd_every_repetition_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

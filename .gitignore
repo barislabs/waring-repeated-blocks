@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.ir
+*.ir.sig
+*.ndjson

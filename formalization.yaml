@@ -1,0 +1,131 @@
+version: "v0.4"
+project:
+  name: "The exact Waring order for repeated digit blocks"
+  description: >-
+    Fix integers b, k ≥ 2. A repetition is a positive integer whose canonical
+    base-b expansion consists of k copies of one block. We prove that the
+    least number of summands sufficient for every sufficiently large multiple
+    of the common gcd is b^(k−1) + k. Summands may coincide. In particular,
+    seven binary cubes suffice and six fail infinitely often. Two supporting
+    theorems identify the canonical digit blocks and the common divisors.
+  authors: ["Baris Ari"]
+  responsible_maintainers: ["Baris Ari"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B13", "11A63"]
+
+sources:
+  - title: "The exact Waring order for repeated digit blocks"
+    authors: ["Baris Ari"]
+    id: "https://github.com/barislabs/math-research/blob/0545356616ba9d342d22ea55d9ad5499a58d7636/waring/waring.pdf"
+    type: paper
+    location: "Theorem 1 and the definitions in Section 1, release v1.1.0"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    note: >-
+      Baris Ari directed the research through BarisLabs. Codex agents developed
+      the mathematics, drafted the paper and wrote the formal proof. The paper
+      applies its licence to original text where the project controls the rights.
+  - title: "Waring’s Theorem for Binary Powers"
+    authors: ["Daniel M. Kane", "Carlo Sanna", "Jeffrey Shallit"]
+    id: "https://doi.org/10.1007/s00493-019-3933-3"
+    type: article
+    relationship: background
+    note: "Common divisor, finite order and the Vandermonde approach."
+  - title: "Lagrange’s Theorem for Binary Squares"
+    authors: ["P. Madhusudan", "Dirk Nowotka", "Aayush Rajasekaran", "Jeffrey Shallit"]
+    id: "https://doi.org/10.4230/LIPIcs.MFCS.2018.18"
+    type: article
+    relationship: background
+    note: "The optimal bound of four in the binary square case was known."
+
+related_formalizations:
+  - id: "https://github.com/barislabs/math-research/blob/0545356616ba9d342d22ea55d9ad5499a58d7636/Proofs/ExactOrder.lean"
+    relationship: adapts
+    note: >-
+      This project contains the complete proof from Baris Ari · BarisLabs,
+      Math Research v1.1.0, ported from Lean 4.33.1 to 4.36.0 with updated
+      Mathlib imports, module visibility and lemma names. The statement is unchanged.
+
+status:
+  scope: >-
+    The full least eventual order for all b, k ≥ 2, the equivalence with digit
+    concatenation and the characterisation of all common divisors. There is no
+    claim about a last exception, an effective threshold or the separate
+    nine-cube conjecture. The printed example 2031 is outside the compared claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: AllBasesWaring.exactOrder
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["Sol", "Astra"]
+      tool_setup: >-
+        Human-directed investigation, mathematical discovery, drafting,
+        Lean 4.33.1 proof development and separate agent review of the release.
+        Complete model version records for the original investigation are unavailable.
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.2 Sol", "GPT-6.3 Astra"]
+      tool_setup: >-
+        Sol adapted the released development for Lean 4.36.0 and extracted the
+        Challenge. Astra reviewed the statements and proof separately. Codex
+        coordinated the work, ran checks and prepared metadata and documentation.
+  spend_usd: "not tracked"
+  notes: >-
+    Baris Ari chose the research direction and directed the use of AI.
+    The agents developed the argument and code, including the proof itself.
+
+fidelity:
+  divergences: >-
+    The conclusion of Theorem 1 is unchanged. The Lean length index m denotes
+    a block of length m+1. The auxiliary rounding proof uses natural targets,
+    signed intermediate coefficients and finitely many bounded corrections.
+    The paper treats signed targets and rounds on an affine line. The margins
+    in the interval argument also differ. These choices suffice for the same
+    least bound on positive targets.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex GPT-6.3 Astra"]
+  notes: >-
+    A separate agent compared the declarations and proof against the released
+    sources and checked the port on a scratch copy. The Challenge contains
+    three deliberate statement placeholders. The Solution supplies all proofs.
+    No claim of human peer review or priority is made.
+
+alignment:
+  namespace: AllBasesWaring
+  statements:
+    - source: "Theorem 1"
+      lean: AllBasesWaring.exactOrder
+      module: Solution
+      status: proved
+      note: "IsLeast combines the upper bound with failure of every smaller bound."
+    - source: "Section 1, definition of a repetition"
+      lean: AllBasesWaring.isRepetition_iff_concat
+      module: Solution
+      status: proved
+      note: "Digits of the positive block are concatenated k times."
+    - source: "Section 1, common divisor"
+      lean: AllBasesWaring.dvd_every_repetition_iff
+      module: Solution
+      status: proved
+      note: "A natural number divides every repetition exactly when it divides the stated gcd."
+
+acknowledgements: >-
+  This development uses Lean and Mathlib. The cited papers provide the
+  earlier results and the starting point for the argument.
